@@ -1,75 +1,86 @@
 import './style.css';
 import AOS from 'aos';
 
-// Initialize AOS animation
 document.addEventListener('DOMContentLoaded', () => {
   AOS.init({
-    duration: 700,
-    easing: 'ease-in-out',
+    duration: 650,
+    easing: 'ease-out-cubic',
     once: true,
-    offset: 20,
+    offset: 24,
   });
 
-  // Carousel Controller
-  initCarousel();
-
-  // Stats Counter Animation
-  initCounters();
+  initStickyHeader();
+  initMobileNav();
+  initHeroShowcase();
+  initServiceFilters();
 });
 
-function initCarousel() {
-  const carousel = document.getElementById('myCarousel');
+function initStickyHeader() {
+  const header = document.getElementById('siteHeader');
+  if (!header) return;
+
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+function initMobileNav() {
+  const toggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  if (!toggle || !drawer) return;
+
+  const setOpen = (open) => {
+    drawer.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    const icon = toggle.querySelector('i');
+    if (icon) {
+      icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+  };
+
+  toggle.addEventListener('click', () => {
+    setOpen(drawer.hidden);
+  });
+
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+}
+
+function initHeroShowcase() {
+  const carousel = document.getElementById('heroCarousel');
   if (!carousel) return;
 
-  const items = carousel.querySelectorAll('.carousel-inner .item');
-  const indicators = carousel.querySelectorAll('.carousel-indicators li');
-  const prevBtn = carousel.querySelector('.carousel-control.left');
-  const nextBtn = carousel.querySelector('.carousel-control.right');
+  const slides = carousel.querySelectorAll('.banner-slide');
+  const tabs = carousel.querySelectorAll('.hero-tab');
+  const prevBtn = carousel.querySelector('.grand-prev');
+  const nextBtn = carousel.querySelector('.grand-next');
+
+  if (!slides.length) return;
 
   let currentIndex = 0;
   let intervalId = null;
-  const slideInterval = 4000;
+  const AUTOPLAY_MS = 5500;
 
   function showSlide(index) {
-    if (items.length === 0) return;
-    
-    // Normalize index
-    if (index >= items.length) {
-      currentIndex = 0;
-    } else if (index < 0) {
-      currentIndex = items.length - 1;
-    } else {
-      currentIndex = index;
-    }
+    currentIndex = (index + slides.length) % slides.length;
 
-    items.forEach((item, i) => {
-      if (i === currentIndex) {
-        item.classList.add('active');
-      } else {
-        item.classList.remove('active');
-      }
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === currentIndex);
     });
 
-    indicators.forEach((indicator, i) => {
-      if (i === currentIndex) {
-        indicator.classList.add('active');
-      } else {
-        indicator.classList.remove('active');
-      }
+    tabs.forEach((tab, i) => {
+      const isActive = i === currentIndex;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
     });
-  }
-
-  function nextSlide() {
-    showSlide(currentIndex + 1);
-  }
-
-  function prevSlide() {
-    showSlide(currentIndex - 1);
   }
 
   function startAutoplay() {
-    if (intervalId) clearInterval(intervalId);
-    intervalId = setInterval(nextSlide, slideInterval);
+    stopAutoplay();
+    intervalId = setInterval(() => showSlide(currentIndex + 1), AUTOPLAY_MS);
   }
 
   function stopAutoplay() {
@@ -79,105 +90,87 @@ function initCarousel() {
     }
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      nextSlide();
-      startAutoplay();
-    });
-  }
+  prevBtn?.addEventListener('click', () => {
+    showSlide(currentIndex - 1);
+    startAutoplay();
+  });
 
-  if (prevBtn) {
-    prevBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      prevSlide();
-      startAutoplay();
-    });
-  }
+  nextBtn?.addEventListener('click', () => {
+    showSlide(currentIndex + 1);
+    startAutoplay();
+  });
 
-  indicators.forEach((indicator, idx) => {
-    indicator.addEventListener('click', () => {
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = parseInt(tab.dataset.slide || '0', 10);
       showSlide(idx);
       startAutoplay();
     });
   });
 
-  // Pause on hover
   carousel.addEventListener('mouseenter', stopAutoplay);
   carousel.addEventListener('mouseleave', startAutoplay);
 
-  // Touch Swipe for Mobile
+  // Touch swipe on mobile
   let touchStartX = 0;
-  let touchEndX = 0;
+  carousel.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAutoplay();
+    },
+    { passive: true }
+  );
 
-  carousel.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-    stopAutoplay();
-  }, { passive: true });
-
-  carousel.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-    startAutoplay();
-  }, { passive: true });
-
-  function handleSwipe() {
-    const diff = touchEndX - touchStartX;
-    if (Math.abs(diff) > 40) {
-      if (diff < 0) {
-        nextSlide();
-      } else {
-        prevSlide();
+  carousel.addEventListener(
+    'touchend',
+    (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        showSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
       }
-    }
-  }
+      startAutoplay();
+    },
+    { passive: true }
+  );
 
   startAutoplay();
 }
 
-function initCounters() {
-  const counterElements = document.querySelectorAll('.whyus2-border h2');
-  if (!counterElements.length) return;
+function initServiceFilters() {
+  const buttons = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('#servicesGrid .service-card');
+  const ribbonLinks = document.querySelectorAll('.ribbon-item[data-jump-filter]');
+  if (!buttons.length || !cards.length) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const text = el.textContent.trim();
-        const match = text.match(/(\d+)(\+?)/);
-        if (match) {
-          const targetNum = parseInt(match[1], 10);
-          const suffix = match[2] || '+';
-          animateNumber(el, targetNum, suffix);
-        }
-        observer.unobserve(el);
-      }
+  function applyFilter(filter) {
+    buttons.forEach((b) => {
+      const active = (b.dataset.filter || 'all') === filter;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
     });
-  }, { threshold: 0.3 });
 
-  counterElements.forEach((el) => observer.observe(el));
-}
+    cards.forEach((card) => {
+      const category = card.dataset.category || '';
+      const match = filter === 'all' || category === filter;
+      card.classList.toggle('is-hidden', !match);
+    });
 
-function animateNumber(element, target, suffix) {
-  const duration = 1500;
-  const start = 0;
-  const startTime = performance.now();
-
-  function update(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    // Ease out quad
-    const easeProgress = 1 - (1 - progress) * (1 - progress);
-    const current = Math.floor(start + (target - start) * easeProgress);
-
-    element.textContent = current.toLocaleString() + suffix;
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      element.textContent = target.toLocaleString() + suffix;
-    }
+    AOS.refresh();
   }
 
-  requestAnimationFrame(update);
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter || 'all');
+    });
+  });
+
+  ribbonLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetFilter = link.dataset.jumpFilter;
+      if (targetFilter) {
+        applyFilter(targetFilter);
+      }
+    });
+  });
 }
