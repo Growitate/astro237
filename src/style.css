@@ -154,10 +154,47 @@ body {
 .banner_container {
     float: left;
     width: 100%;
+    position: relative;
 }
 
 .banner_container img {
-    max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Core Carousel Structural & Transition Rules */
+.carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0b2d07;
+}
+
+.carousel-inner > .item {
+    position: relative;
+    display: none;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-inner > .item.active {
+    display: block;
+    opacity: 1;
+}
+
+.carousel-inner > .item img,
+.carousel-inner > .item a img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
 .headers {
@@ -252,10 +289,46 @@ body {
 .about-us {
   float: left;
   width: 100%;
-  padding: 50px;
+  padding: 50px 24px;
   background-image: url(/images/bg7.jpg);
   background-repeat: repeat;
   background-attachment: fixed;
+}
+
+.about-us > .container-fluid {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 2.5vw, 44px);
+}
+
+.about-us > .container-fluid::before,
+.about-us > .container-fluid::after,
+.about-right .row::before,
+.about-right .row::after {
+  display: none;
+  content: none;
+}
+
+.about-us .col-sm-5 {
+  float: none;
+  flex: 4 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.about-us .col-sm-7 {
+  float: none;
+  flex: 6 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  display: flex;
 }
 
 .about-us-desc {
@@ -269,85 +342,116 @@ body {
 }
 
 .about-left {
-    float: left;
+    float: none;
     width: 100%;
     text-align: left;
-    padding-top: 20px;
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .about-left-header.headers {
-    float: left;
+    float: none;
     width: 100%;
     text-align: left;
+    font-size: clamp(40px, 3.4vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 8px;
 }
 
 .about-left-sub {
-  float: left;
+  float: none;
   width: 100%;
   color: #14441c;
-  font-size: 20px;
+  font-size: clamp(22px, 1.8vw, 34px);
+  line-height: 1.3;
   text-align: left;
   font-weight: 600;
+  margin-bottom: 14px;
 }
 
 .about-left-desc {
-    float: left;
+    float: none;
     width: 100%;
     color: #000000;
-    font-size: 16px;
-    line-height: 25px;
+    font-size: clamp(16.5px, 1.35vw, 24px);
+    line-height: 1.7;
     text-align: justify;
-    padding-top: 10px;
+    padding-top: 4px;
 }
 
 .about-right {
-    float: left;
+    float: none;
     width: 100%;
-    padding-top: 40px;
+    padding-top: 0;
+    display: flex;
 }
 
 .abt-right-border {
-    float: left;
+    float: none;
     width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .abt-right-img {
-    float: left;
+    float: none;
     width: 50%;
     text-align: center;
+    display: flex;
+    overflow: hidden;
 }
 
 .abt-right-img img {
-    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(240px, 18vw, 340px);
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
 }
 
 .abt-right-border2 {
-    float: left;
+    float: none;
     width: 50%;
-    padding: 00px 15px 00px 15px;
+    padding: clamp(18px, 2vw, 34px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .abt-right-title.headers {
+    float: none;
     text-align: left;
-    font-size: 22px;
+    font-size: clamp(24px, 1.9vw, 36px);
+    line-height: 1.25;
+    margin-bottom: 12px;
 }
 
 .abt-right-desc {
-    float: left;
+    float: none;
     width: 100%;
     color: #000000;
-    font-size: 16px;
-    line-height: 25px;
+    font-size: clamp(18px, 1.32vw, 24px);
+    line-height: 1.68;
 }
 
 .abt-right-border3 {
-    float: left;
+    float: none;
     width: 50%;
-    padding: 15px 15px 00px 15px;
+    padding: clamp(18px, 2vw, 34px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .about-right .row {
     margin: 0;
+    display: flex;
+    align-items: stretch;
+    flex: 1;
 }
 
 just {
@@ -1314,6 +1418,42 @@ li.whatsapp {
   color: #fff;
 }
 
+@media (max-width: 575px) {
+  .call-btn,
+  .whatsapp-btn {
+    bottom: 12px;
+    width: calc(50% - 15px);
+    padding: 10px 8px;
+    font-size: clamp(11px, 3.2vw, 13.5px);
+    gap: 6px;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .call-btn {
+    left: 10px;
+  }
+
+  .whatsapp-btn {
+    right: 10px;
+  }
+
+  .call-btn i,
+  .whatsapp-btn i {
+    font-size: clamp(14px, 4vw, 17px);
+    flex-shrink: 0;
+  }
+
+  .call-btn:hover,
+  .whatsapp-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .copy {
+    padding-bottom: 70px;
+  }
+}
+
 /* Carousel controls enhancement */
 .carousel-control.left, 
 .carousel-control.right {
@@ -1329,10 +1469,10 @@ li.whatsapp {
   opacity: 1;
 }
 
-.carousel-control .glyphicon,
-.carousel-control .fa {
+.carousel-control .glyphicon {
   position: absolute;
   top: 50%;
+  margin-top: 0;
   transform: translateY(-50%);
   font-size: 32px;
   color: #fff;
@@ -1403,6 +1543,63 @@ li.whatsapp {
 .testi-border:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* About Us Responsive Overrides */
+@media (max-width: 991px) {
+  .about-us {
+    padding: 40px 20px;
+  }
+
+  .about-us > .container-fluid {
+    display: block;
+  }
+
+  .about-us .col-sm-5,
+  .about-us .col-sm-7 {
+    flex: none;
+    width: 100%;
+    display: block;
+  }
+
+  .about-right {
+    padding-top: 28px;
+    display: block;
+  }
+
+  .abt-right-img img {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 639px) {
+  .about-us {
+    padding: 32px 16px;
+  }
+
+  .about-right .row {
+    flex-direction: column;
+  }
+
+  .about-right .row:nth-child(2) {
+    flex-direction: column-reverse;
+  }
+
+  .abt-right-img,
+  .abt-right-border2,
+  .abt-right-border3 {
+    width: 100%;
+  }
+
+  .abt-right-img img {
+    min-height: 210px;
+    height: auto;
+  }
+
+  .abt-right-border2,
+  .abt-right-border3 {
+    padding: 18px 4px 26px 4px;
+  }
 }
 
 /* Clearfix utility */

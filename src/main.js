@@ -4,10 +4,10 @@ import AOS from 'aos';
 // Initialize AOS animation
 document.addEventListener('DOMContentLoaded', () => {
   AOS.init({
-    duration: 1200,
+    duration: 700,
     easing: 'ease-in-out',
     once: true,
-    offset: 40,
+    offset: 20,
   });
 
   // Carousel Controller

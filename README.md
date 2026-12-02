@@ -1,4 +1,4 @@
-# Ahmed Molvi Ali - Powerful Love Specialist Astrologer (Vite JS)
+# Mohammed Arif Khan - Powerful Love Specialist Astrologer (Vite JS)
 
 An exact 1-page recreation of [powerfullovespecialist.com](https://powerfullovespecialist.com/) built with modern **Vite JS**, featuring all high-resolution AI-generated banners and service imagery, smooth responsive layout, carousel, interactive stats counters, and floating direct-contact action buttons.
 
@@ -10,7 +10,7 @@ An exact 1-page recreation of [powerfullovespecialist.com](https://powerfulloves
 - **Animate On Scroll (AOS)**: Smooth entrance animations across cards and sections.
 - **Live Counter Animations**: Animated counters for Satisfied Clients (35,200+), Cases Handled (25,362+), Marriages Saved (41,500+), and Businesses Prospered (13,000+).
 - **Responsive on All Devices**: Optimized for desktop, laptop, tablet, and mobile displays.
-- **Direct Contact Links**: Functional click-to-call (`tel:+917023972279`) and pre-filled WhatsApp links (`https://wa.me/917023972279/?text=...`) alongside persistent floating quick-action buttons.
+- **Direct Contact Links**: Functional click-to-call (`tel:+919784412832`) and pre-filled WhatsApp links (`https://wa.me/919784412832/?text=...`) alongside persistent floating quick-action buttons.
 
 ## Tech Stack
 
